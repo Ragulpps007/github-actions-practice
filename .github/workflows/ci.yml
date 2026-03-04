@@ -1,0 +1,22 @@
+name: My First CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Run tests
+        run: bash test.sh
+
+      - name: Show repo info
+        run: |
+          echo "Repo: ${{ github.repository }}"
+          echo "Pushed by: ${{ github.actor }}"
+          echo "Branch: ${{ github.ref_name }}"
